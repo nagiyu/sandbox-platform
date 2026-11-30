@@ -3,6 +3,8 @@ export const ERROR_MESSAGES = {
 } as const;
 
 export interface GreetOptions {
+  /** 名前の前に置く挨拶の語 */
+  greeting?: string;
   /** 名前の後ろに付ける敬称 */
   honorific?: string;
 }
@@ -14,6 +16,7 @@ export function greet(name: string, options: GreetOptions = {}): string {
   if (name.trim() === '') {
     throw new Error(ERROR_MESSAGES.EMPTY_NAME);
   }
+  const greeting = options.greeting ?? 'こんにちは';
   const honorific = options.honorific ?? '様';
-  return `こんにちは、${name} ${honorific}`;
+  return `${greeting}、${name} ${honorific}`;
 }
